@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Учет товаров и складов</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #24292f;
+            background: #ffffff;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.5;
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #d0d7de;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #f9fbfc;
+        }
+        form {
+            max-width: 450px;
+        }
+        form div {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #d0d7de;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 8px 16px;
+            background: #24292f;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #424a53;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>1. Список складов</h2>
+    <table>
+        <tr>
+            <th>Название склада</th>
+            <th>Адрес</th>
+            <th>Количество продуктов</th>
+        </tr>
+        {% for w in warehouses %}
+        <tr>
+            <td>{{ w.name }}</td>
+            <td>{{ w.address }}</td>
+            <td>{{ w.np|length }} шт.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>2. Список товаров</h2>
+    <table>
+        <tr>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Цена</th>
+            <th>Вес</th>
+            <th>Склад</th>
+        </tr>
+        {% for p in products %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.description }}</td>
+            <td>{{ p.price }} руб.</td>
+            <td>{{ p.weight }} кг</td>
+            <td>{{ p.warehouse.name }} ({{ p.warehouse.address }})</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">Товаров пока нет</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>3. Добавить продукт на склад</h2>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit">Добавить</button>
+    {{ form_end(form) }}
+
+</body>
+</html>
